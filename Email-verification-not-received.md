@@ -12,8 +12,10 @@ Else
 Write down verificationToken from result.
 
 Go to mailjet / Stats / Detailed Report
+
 Check whether email has been sent
 e.g.
+![Example from mailjet](Email-verification-not-received.PNG)
 
 In the example the email bounced.
 This requires manual sending of the verification code.
