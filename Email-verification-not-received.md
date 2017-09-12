@@ -22,7 +22,7 @@ This requires manual sending of the verification code.
 
 Take verificationToken from result and communciate to user via email using same address as above.
 
-
+Also make the supplier aware that they need to check their email configuration as they would not be able to receive any automated notifications from Business Network in case their email server is bouncing the traffic.
 
 
 
