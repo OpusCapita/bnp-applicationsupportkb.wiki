@@ -68,7 +68,7 @@ some.one@t-online.de
     Include the link user can use to register using the following URL
     ```https://businessnetwork.opuscapita.com/auth/registration/register/verify/<userId>?code=<code from db>```
     Example:
-    https://businessnetwork.opuscapita.com/auth/registration/register/verify/angelika.alt@t-online.de?code=8948152
+    https://businessnetwork.opuscapita.com/auth/registration/register/verify/some.one@t-online.de?code=8948152
     
 
 # Manual mailjet approach outline
