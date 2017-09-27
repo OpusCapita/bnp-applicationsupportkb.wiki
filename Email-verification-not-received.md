@@ -20,7 +20,7 @@ some.one@t-online.de
 
 1.3 enter user email (in double quotes) in search field, followed by ' AND "Mail sent to mailJet server"'
     Example:
-    "angelika.alt@t-online.de" AND "Mail sent to mailJet server"
+    "some.one@t-online.de" AND "Mail sent to mailJet server"
 
 1.4 adjust search timeframe to reported incident timeframe, e.g. absolute and pick start date and end date
     If incident is fresh, relative last two days could be ok
