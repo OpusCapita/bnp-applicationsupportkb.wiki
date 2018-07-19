@@ -42,6 +42,25 @@ Note id of this record as campaignContactId, we need it later.
 
 If this produced an empty set and the campaign was not anonymous, the user did onboard with different email than it was expected in campaignContact.
 You can still try finding the campaignContact by companyName.
+E.g. 
+```
+ select c.customerId, cc.id, cc.companyName, cc.contactFirstName, cc.contactLastName from onboarding.CampaignContact cc join onboarding.Campaign c on (cc.campaignId = c.id)  where cc.companyName like '%{{some expected part of supplier company name}}%';
+```
+Here you need to be careful as company name is a non exact match and multiple rows can be returned. Also there could be campaigns by different customers, so you might need to choose correct one.
+Now we pick the correct result row and note campaignContactId, then we use that to get more knowledge about this contact:
+```
+select c.campaignId, c.customerId, c.invitationCode as CampaignInvitationCode, cc.*  from onboarding.CampaignContact cc join onboarding.Campaign c on (c.id = cc.campaignId) where cc.id = {{campaignContactId}};
+```
+If CampaignInvitationCode == NULL -> targeted campaign
+ELSE anonymous campaign
+
+IF targetedCampaign, find invitation with matching code:
+``` 
+select * from user.UserOnboardData where invitationCode = '{{invitationCode from last step}}'; 
+```
+Expect: find one row with user info, note userId.
+If in this record userId is NULL, it means user was never associated with invitation. -> ESCALATE
+
 
 * Verify the user is in status "registered"
 
